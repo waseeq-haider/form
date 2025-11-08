@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Vibe Form</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --success: #16a34a;
+      --error: #dc2626;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #e7f0ff 0%, transparent 60%),
+        radial-gradient(1000px 600px at 110% 110%, #f4e9ff 0%, transparent 60%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 16px;
+    }
+
+    .card {
+      width: min(92vw, 420px);
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 22px;
+    }
+
+    .title {
+      margin: 0 0 12px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      margin: 0 0 18px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      outline: none;
+    }
+
+    .input:hover {
+      border-color: #d1d5db;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.04s ease;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.success { color: var(--success); }
+    .status.error { color: var(--error); }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --card: #111827;
+        --text: #e5e7eb;
+        --muted: #a1a1aa;
+        --border: #1f2937;
+        --shadow: 0 10px 30px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.35);
+      }
+      body {
+        background:
+          radial-gradient(1200px 500px at 10% -10%, rgba(59,130,246,0.18) 0%, transparent 60%),
+          radial-gradient(1000px 600px at 110% 110%, rgba(168,85,247,0.16) 0%, transparent 60%),
+          var(--bg);
+      }
+      .input { background: #0f172a; color: var(--text); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <h1 id="title" class="title">AI Vibe Form</h1>
+    <p class="subtitle">Tell us about you—quick and simple.</p>
+
+    <form id="vibe-form">
+      <div>
+        <label for="name">Name</label>
+        <input class="input" id="name" name="name" type="text" placeholder="Your name" required />
+      </div>
+
+      <div>
+        <label for="age">Age</label>
+        <input class="input" id="age" name="age" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g., 29" required />
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input class="input" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+      </div>
+
+      <button type="submit" id="submitBtn">Submit</button>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    // Replace this with your actual PythonAnywhere endpoint when ready
+    const ENDPOINT = "https://yourusername.pythonanywhere.com/api/submit";
+
+    const form = document.getElementById("vibe-form");
+    const statusEl = document.getElementById("status");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function showMessage(message, type) {
+      statusEl.textContent = message;
+      statusEl.className = "status show " + (type === "success" ? "success" : "error");
+    }
+
+    function clearMessage() {
+      statusEl.textContent = "";
+      statusEl.className = "status";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMessage();
+
+      const name = document.getElementById("name").value.trim();
+      const ageValue = document.getElementById("age").value;
+      const email = document.getElementById("email").value.trim();
+
+      // Basic guard (HTML5 validation also runs)
+      if (!name || !ageValue || !email) return;
+
+      const payload = {
+        name: name,
+        age: Number(ageValue),
+        email: email
+      };
+
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error("Request failed");
+        }
+
+        showMessage("✅ Form submitted successfully!", "success");
+        form.reset();
+      } catch (err) {
+        showMessage("❌ Failed to submit form. Please try again.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  </script>
+</body>
+</html>
